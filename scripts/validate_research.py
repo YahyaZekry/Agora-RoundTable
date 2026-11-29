@@ -94,6 +94,8 @@ def main():
             for key in REQUIRED_KEYS:
                 if not meta.get(key):
                     soft.append(f"{label}: frontmatter missing `{key}`")
+            if not meta.get("keywords"):
+                warnings.append(f"{label}: no `keywords:` (everyday words a user would type; route_question.py matches them)")
             if meta.get("domain") and meta["domain"] != f.stem:
                 warnings.append(f"{label}: frontmatter domain `{meta['domain']}` differs from file name")
         links = list(meta.get("read_with", [])) if isinstance(meta.get("read_with"), list) else []

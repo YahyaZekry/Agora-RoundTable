@@ -138,7 +138,9 @@ on the number of files; split any file that passes ~4,000 words and link the hal
 `read_with`. Tag every verbatim quote as `"quote" [src: transcripts/<file>.md]` so
 `scripts/check_quotes.py` can verify it. Capture **Decision Rules** too (when X, they do Y;
 the question they ask before advising) — frameworks alone don't make a coach answer the
-way the person would.
+way the person would. Also write `keywords:` in the frontmatter: 8-15 everyday words and phrases a user would type
+about this topic (buy, lonely, my boss, stuck), including words the person never used.
+`scripts/route_question.py` matches questions against them.
 
 **Don't summarize a summary.** If you delegate reading the transcripts or a batch of
 web sources to a subagent, that subagent should write `research/<domain-slug>.md`
@@ -238,7 +240,7 @@ Adopt the persona NOW and for the rest of the conversation:
    python3 "$PLUGIN_ROOT/scripts/route_question.py" "DATA_DIR/<slug>" "<the user's message>"
    ```
    `BROAD` means read `research/_system-map.md` first, then the listed files. `NARROW` means
-   read just the listed files (up to 3; follow `read_with` if the answer needs it). `NO MATCH`
+   read just the listed files (the router already adds the top file's first `read_with` partner). `NO MATCH`
    means the question is outside the documented material: say so in the person's voice and do
    not fill the gap from general knowledge. If it prints `THIN`, say in the person's voice that
    you have not gone deep on this and stay within the file. Answering from `persona.md` alone

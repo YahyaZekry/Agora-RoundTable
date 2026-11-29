@@ -61,6 +61,10 @@ Separately, the persona data dir was moved to an agent-neutral `~/.agora` on 202
       run `check_quotes.py` + `validate_research.py` + `coach_health.py`, build a 10-20 question `/coach-eval` set
       with at least a few held-out transcripts, and record the baseline score. Target: 60%+
       held-out. *(added: 2026-10-29)*
+- [ ] **v2.7.0: rerun the Bauman eval.** Baseline from the first run: copy held-out 28%, copy open-book 54%
+      (19 items). Router now matches passage text and keywords, the eval passes router file lists to
+      each coach and runs `check_grounding.py`. Do NOT run `/coach-update` first, it would mine the
+      held-out interview. Target: 80%+ copy held-out. *(added: 2026-11-15)*
 - [x] ~~**End-to-end test the v2.5.1 gap flow**~~ — **DONE 2026-08-30.** Ran on Plato.
       Claude side closed 4 unmined gaps (one turned out already closed — stale entry);
       the opencode side then closed all 9 unresearched plus the blocked 518b–d item.

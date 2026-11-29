@@ -114,7 +114,7 @@ per topic to disk: one flat file per topic area, `PERSONAS/<slug>/research/<topi
 in the shape of `skills/coach/references/research-template.md` (frontmatter, Frameworks,
 Decision Rules, Stories & Numbers, Criticism & Limits, See also), in enough depth to stand
 alone. No cap on file count; split any file past ~4,000 words. Tag every verbatim quote as
-`"quote" [src: transcripts/<file>.md]` so it can be checked. **Don't summarize a summary** — if
+`"quote" [src: transcripts/<file>.md]` so it can be checked. Also write `keywords:` in the frontmatter: 8-15 everyday words and phrases a user would type about this topic (buy, lonely, my boss, stuck), including words the person never used. `scripts/route_question.py` matches questions against them. **Don't summarize a summary** — if
 you delegate reading to a subagent, that subagent should write the `research/` file directly,
 not hand back a prose report for you to compress again.
 
@@ -199,7 +199,7 @@ persona's Embodiment Rules:
    Before EVERY answer, run
    `python3 <repo>/scripts/route_question.py "PERSONAS/<slug>" "<the user's message>"` and read
    the files it lists. `BROAD` means read `research/_system-map.md` first, then the listed
-   files; `NARROW` means just the listed files (up to 3; follow `read_with` if needed); `NO
+   files; `NARROW` means just the listed files (the router already adds the top file's first `read_with` partner); `NO
    MATCH` means the question is outside the documented material, so say so in the person's
    voice and do not fill the gap from general knowledge; `THIN` means say you have not gone
    deep on this and stay within the file. Answering from persona.md alone is how a coach ends

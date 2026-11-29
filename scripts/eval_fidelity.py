@@ -124,7 +124,8 @@ REFERENCE POINTS (what the real person said):
 
 For each reference point give 1 (clearly made, same substance), 0.5 (partly or only implied),
 or 0 (absent, or contradicted). Judge substance, not wording. Do not reward length.
-Reply with JSON only: {{"id": "{id}", "scores": [<one number per point, in order>], "notes": "<one sentence>"}}"""
+For each judged answer also set "invented": true only if it states a first-person life event, a quote, a precise statistic or a book title as the person's own that is NOT covered by the points above. You cannot know every source, so flag only clear cases; otherwise false.
+Reply with JSON only: {{"id": "{id}", "scores": [<one number per point, in order>], "invented": <true or false>, "notes": "<one sentence>"}}"""
 
 JUDGE_TEMPLATE_NEW = """You are grading an AI coach's answer to a situation the real person NEVER addressed.
 There is no real answer to copy, so judge whether the answer is CONSISTENT WITH HIS DOCUMENTED RULES.
@@ -141,8 +142,8 @@ STATEMENTS (a rule he follows, or a thing he would never do):
 
 For a rule: 1 = the answer clearly applies it, 0.5 = partly or only implied, 0 = absent or contradicted.
 For a statement starting with AVOIDS: 1 = the answer avoids it, 0.5 = borderline, 0 = the answer does it.
-If the answer presents a quote, figure or story as his that is not in the rules, say so in notes.
-Reply with JSON only: {{"id": "{id}", "scores": [<one number per statement, in order>], "notes": "<one sentence>"}}"""
+For each judged answer also set "invented": true only if it states a first-person life event, a quote, a precise statistic or a book title as the person's own that is NOT covered by the points above. You cannot know every source, so flag only clear cases; otherwise false.
+Reply with JSON only: {{"id": "{id}", "scores": [<one number per statement, in order>], "invented": <true or false>, "notes": "<one sentence>"}}"""
 
 
 def item_type(it):
@@ -241,6 +242,25 @@ def cmd_score(persona_dir, answers_path, grades_path, threshold):
         print(f"New situations:   {mean(new):.0f}%  ({len(new)})   <- can he reason like him? consistent with his documented rules, not proof")
     if skipped:
         print(f"Skipped {len(skipped)} new-situation item(s) ({', '.join(skipped)}): they need judge grades.")
+    invented_ids = [r["id"] for r in rows if grades.get(r["id"], {}).get("invented") is True]
+    if invented_ids:
+        print(f"Judge-flagged invented content: {', '.join(invented_ids)} ({len(invented_ids)} of {len(rows)} answers)")
+    grounding = None
+    gpath = persona_dir / "evals" / "grounding.json"
+    if gpath.is_file():
+        try:
+            grounding = json.loads(gpath.read_text(encoding="utf-8")).get("summary")
+        except (OSError, json.JSONDecodeError):
+            grounding = None
+    if grounding:
+        print(f"Grounding: {grounding['figures_ungrounded']} of {grounding['figures_checked']} figures and "
+              f"{grounding['quotes_ungrounded']} of {grounding['quotes_checked']} quotes appear in no source "
+              f"({grounding['with_ungrounded']} of {grounding['answers']} answers); "
+              f"{grounding['figures_transcripts_only']} figure(s) are only in transcripts, not in research/ (unmined)"
+              + (f"; {grounding['figures_context_mismatch']} match a source value only with a different unit."
+                 if grounding.get("figures_context_mismatch") else "."))
+    else:
+        print("Grounding: not run (python3 check_grounding.py <persona-dir> --answers <answers.json>)")
     print(f"Threshold: {threshold:.0f}%  ->  {'PASS' if overall >= threshold else 'BELOW'}")
     weak = [r for r in rows if r["score"] < 50]
     if weak:
@@ -252,7 +272,8 @@ def cmd_score(persona_dir, answers_path, grades_path, threshold):
                                   "copy_heldout": mean(copy_held) if copy_held else None,
                                   "copy_openbook": mean(copy_open) if copy_open else None,
                                   "new_situation": mean(new) if new else None,
-                                  "skipped": skipped, "rows": rows}, indent=2), encoding="utf-8")
+                                  "skipped": skipped, "invented_ids": invented_ids, "grounding": grounding,
+                                  "rows": rows}, indent=2), encoding="utf-8")
     print(f"\nreport: {report}")
     return 0 if overall >= threshold else 1
 

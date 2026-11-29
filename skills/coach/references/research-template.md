@@ -43,6 +43,8 @@ covers: {one line: what this file teaches}
 answers:                                   # real questions a user would ask that this file serves
   - {question 1}
   - {question 2}
+keywords: [{word}, {word}, ...]            # 8-15 everyday words or phrases a user would type about this topic
+                                           # (buy, lonely, my boss, stuck), including words the person never used
 read_with: [{other-file-stem}, ...]        # files a good answer here usually needs too
 sources:                                   # every source mined into this file
   - transcripts/{file}.md

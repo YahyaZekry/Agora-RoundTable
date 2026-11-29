@@ -89,7 +89,7 @@ and work its "Fix next" list from the lowest-scoring topic up. Run it again at t
 report the before and after scores.
 
 **Read `DATA_DIR/<slug>/research/_gaps.md` before doing anything else in this step.** If
-the file does not exist, there are no known gaps — skip to Step 3.
+the file does not exist, there are no known gaps — skip to Step 2.6.
 
 **The file may be in either of two shapes. Handle both.**
 
@@ -146,7 +146,7 @@ transcripts and research that were perfectly good.
 Instead, after (a) and (b), re-read `_gaps.md` and collect every entry still `open` (an
 entry with no Status marker counts as open).
 
-- **If none remain**, report "all gaps filled" and continue to Step 3.
+- **If none remain**, report "all gaps filled" and continue to Step 2.6.
 - **If any remain**, stop and ask the user: *"N gaps are still open after the sync.
   Research them now?"* — and list them.
   - **If yes**, run the same research the original build used (`/coach` Steps 4 and 4.5:
@@ -181,6 +181,18 @@ Recount the entries after all the marking is finished.
   second one. Anything more than the counts and the date belongs in the entries.
 
 Mention every closed gap in the Step 3 report.
+
+## Step 2.6 — Backfill routing keywords
+
+`scripts/route_question.py` matches the user's words against each research file's
+`keywords:` frontmatter. Coaches built before v2.7 have none, so a question in everyday words
+("I hit my goals and feel empty") can miss the file that answers it. For every
+`research/<topic>.md` (not `_`-prefixed files) whose frontmatter has no `keywords:` line, read
+the file and add one: 8-15 everyday words and phrases a user would type about this topic (buy,
+lonely, my boss, stuck), including words the person never used. Put it after `answers:`, as in
+`skills/coach/references/research-template.md`. Change nothing else in the file. A file with
+no frontmatter at all is reported by `validate_research.py`; leave it for `/coach-recreate`
+rather than writing frontmatter by guesswork. Report how many files got keywords.
 
 ## Step 3 — Report and resume
 

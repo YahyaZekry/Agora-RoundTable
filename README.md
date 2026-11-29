@@ -72,7 +72,7 @@ it, anyone with video gets their real spoken voice mined from transcripts.
 | `/coach-update <name>` | Sync new files from their `inbox/` into research |
 | `/coach-gaps [name]` | Audit where a coach's sourcing is thin |
 | `/coach-health [name]` | Deterministic 0-100 grounding score per topic (no AI judges it) and what to fix next |
-| `/coach-eval [name]` | Score how close a coach's answers are to what the real person said |
+| `/coach-eval [name]` | Score how close a coach's answers are to what the real person said, and flag invented figures or quotes |
 | `/roundtable <names or preset>` | Open a multi-coach session |
 | `/discuss <topic>` | Run a real multi-round debate |
 | `/roundtable-save <preset>` | Save the active roster as a named preset |
@@ -235,7 +235,10 @@ When you ask a question, the coach reads the files that match your topic before 
 `research/_system-map.md`, which shows how the person's frameworks connect, then follows its
 pointers. That is why answers can go deeper than the short persona summary. Before each answer the coach runs
 `scripts/route_question.py`, which says which files to read (system map first for broad questions)
-and reports when nothing matches, so it can't skip the research. Replies can be long, but are formatted
+and reports when nothing matches, so it can't skip the research. It matches your question against the
+index, against the passages inside each file, and against the everyday `keywords:` each file lists, so a
+question about feeling unhappy after reaching your goals finds a happiness passage even when no index line says so. It also adds the top file's first `read_with`
+partner, so material split across two closely linked files is read together. Replies can be long, but are formatted
 for reading: short paragraphs, framework names in bold, and the closing question in its own paragraph.
 
 Each file follows `skills/coach/references/research-template.md`: frontmatter saying which
@@ -257,7 +260,14 @@ thin topics instead of bluffing.
 `/coach-eval <name>` has two kinds of question. *Copy* questions are situations the person
 really answered (does the coach know his material?). *New-situation* questions are ones he never
 addressed, graded on his documented Decision Rules (can the coach reason like him?). Held-out,
-open-book and new-situation scores are reported separately.
+open-book and new-situation scores are reported separately. The eval runs the router for every question and
+hands each coach the files it lists, so it tests the same path a live chat uses.
+
+`scripts/check_grounding.py` (run by the eval, or on any pasted reply with `--text`) flags numbers, quotes and
+names in an answer that appear in none of the person's sources, so an invented statistic doesn't pass
+unnoticed. It also says which figures exist only in transcripts and were never mined into `research/` (coaches
+don't read transcripts, so that is an unmined gap for `/coach-update`). A figure is matched together with its unit, so "300 miles" is not cleared by an unrelated
+"300 years", and figures the user gave in the question are not counted as the coach's claims.
 
 These are plain markdown. Open and edit them yourself if something is wrong or missing.
 

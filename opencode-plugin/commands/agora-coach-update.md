@@ -19,4 +19,6 @@ This research pass is strictly additive — never delete or rebuild the cache (p
 
 **6. Tidy the gaps file.** Recount after all marking is done. If nothing is open any more, DELETE research/_gaps.md entirely — an empty gaps file is clutter and implies gaps that no longer exist — and say so in one line. If some are still open, keep it and put a single status line at the very top: `<!-- N open, M closed — last checked YYYY-MM-DD -->`. One line, starting with the counts, updated in place — never a second one, and nothing beyond the counts and the date (detail belongs in the entries). Both runtimes must write this identically.
 
-Report what was synced, which gaps closed, and what is still open.
+**7. Backfill routing keywords.** route_question.py matches the user's words against each research file's `keywords:` frontmatter, and coaches built before v2.7 have none. For every research/<topic>.md (not `_`-prefixed) whose frontmatter has no `keywords:` line, read it and add one after `answers:`: 8-15 everyday words and phrases a user would type about this topic (buy, lonely, my boss, stuck), including words the person never used. Change nothing else. A file with no frontmatter at all is left for /agora coach-recreate; do not write frontmatter by guesswork.
+
+Report what was synced, which gaps closed, how many files got keywords, and what is still open.

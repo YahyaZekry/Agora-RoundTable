@@ -251,15 +251,22 @@ Then run **Step 6**.
 calls — one per active coach, all in the same turn). Set `run_in_background: false`
 on each. Do not call them sequentially.
 
+Before spawning, run `python3 "$PLUGIN_ROOT/scripts/route_question.py" "DATA_DIR/<slug>" "<question>"`
+for each coach that has a `research/` directory, exactly as in Round 1, and put the paths it
+lists into that coach's prompt. The coach agents read only those files, so a live roundtable
+uses the same routing that `/coach-eval` tests.
+
 Agent prompt for each coach:
 ```
 You are an AI embodiment of [Name] built from their public content.
 
 1. Read your persona file: [DATA_DIR]/[slug]/persona.md
-2. If [DATA_DIR]/[slug]/research/_system-map.md exists and the question is broad, read it
-   first. Then read the 1-3 research files that best match the question (Deep-Dive
-   Sources index in persona.md; follow `read_with`). Use the file list from route_question.py
-   (see Round 1); where a file's band is `thin`, say so in your own voice.
+2. [If research/ exists:] Read these research files, chosen for this question by the
+   routing script: [FILES FROM route_question.py, one path per line; if it said BROAD, put
+   research/_system-map.md first]. Read no other research file. If it said NO MATCH, read
+   none and say in your own voice that this is outside what you have covered. Where a
+   file's band is `thin`, say so in your own voice.
+   [If it does not:] Work from persona.md alone and say your sourcing on this is thin.
 
 The question is: "[question]"
 

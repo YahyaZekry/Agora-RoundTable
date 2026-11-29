@@ -40,9 +40,11 @@ When you need a coach to speak in a roundtable round or a gap audit, spawn a ded
 `agora-coach` subagent via the task tool, giving it ONLY: the person's slug, the resolved
 personas dir, the persona.md path, the research file paths that
 `python3 <repo>/scripts/route_question.py "<personas>/<slug>" "<topic>"` lists for this coach
-and topic, the user's exact words (plus the last few turns), and the instruction to respond
+and topic (or that it said NO MATCH), the user's exact words (plus the last few turns), and the instruction to respond
 IN CHARACTER (or OUT of character for a gap audit). Never put talking points, arguments,
 conclusions or "material to draw on" in the prompt: the coach answers from its own files, and
 if you supply the content the answer is yours, not the person's.
 Spawn multiple coaches in parallel where possible. Collect their responses and synthesize as
 the facilitator — never invent a coach's words yourself.
+
+NEVER edit the user's tool configuration (opencode.jsonc, settings files, plugin config). If something blocks you (a subagent nesting-depth limit, a permission), stop and tell the user which setting to change and why.
