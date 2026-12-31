@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{width:1280px;height:720px;overflow:hidden;background:linear-gradient(135deg,#0b1020,#0a0e1a 55%,#0d1424);font-family:Geist,Inter,"DejaVu Sans",sans-serif;color:#f2f6fb}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#1b243680 1px,transparent 1px),linear-gradient(90deg,#1b243680 1px,transparent 1px);background-size:40px 40px}
+.s{position:absolute;inset:0}.mono{font-family:"Geist Mono","JetBrains Mono","DejaVu Sans Mono",monospace}
+#term{left:140px;top:190px;width:1000px;height:320px;background:#121a2c;border:1px solid #2e415a;border-radius:16px;padding:28px 36px;font-size:25px;line-height:1.65}
+#term i{display:inline-block;width:13px;height:13px;border-radius:50%;background:#2e415a;margin-right:8px}
+#term b{color:#e8823c}#panel{position:absolute;left:640px;top:0;width:580px;height:720px;display:flex;flex-direction:column;justify-content:center}
+#nm{font-size:27px;font-weight:700}#to{font-size:20px;color:#9db4d0;margin:6px 0 24px}#q{font-size:39px;line-height:1.32;font-weight:600;letter-spacing:-.4px}
+#mv{align-self:flex-start;margin-top:30px;padding:10px 20px;border-radius:99px;background:#e8823c;color:#0b1020;font-size:21px;font-weight:700}
+#end{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#foot{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#6f86a5;font-size:16px}
+</style><div class="grid"></div>
+<div class="s" id="term"><div><i></i><i></i><i></i></div><div class="mono" id="tt" style="margin-top:14px;white-space:pre-wrap"></div></div>
+<div class="s" id="talk"><svg id="tb" width="640" height="720" style="position:absolute;left:0;top:0"></svg><div id="panel"><div id="nm"></div><div id="to"></div><div id="q"></div><div id="mv">Changed his mind</div></div></div>
+<div class="s" id="end"><div style="font-size:24px;color:#9db4d0;margin-bottom:26px">What the table landed on</div><div style="font-size:50px;font-weight:700;line-height:1.25;max-width:1000px;letter-spacing:-1px">Show it early, in parts.<br>Keep going.<br><span style="color:#e8823c">Don't rewrite the opening<br>until you have the ending.</span></div><div style="margin-top:44px;font-size:30px;font-weight:700">Agora <span style="color:#e8823c">RoundTable</span></div><div class="mono" style="margin-top:8px;font-size:18px;color:#9db4d0">github.com/YahyaZekry/Agora-RoundTable</div></div>
+<div id="foot">AI versions built from public material. Not the real people, and not endorsed by them.</div>
+<script>
+const C={h:["Alex Hormozi","AH",81,"#e8823c",320,150],s:["Brandon Sanderson","BS",94,"#6fb1ff",520,360],a:["Joe Abercrombie","JA",95,"#f07178",320,570],r:["Patrick Rothfuss","PR",91,"#7fd1a0",120,360]};
+const B=[["h",1,"","Show it early. Bad work in a drawer teaches you nothing."],["s",1,"","Show it while it's still bad. But finish it first, right?"],["a",1,"","Show it early, but to about three people. Mine have always been my mum, my dad and my brother."],["r",1,"","I show a book to thirty or forty people before my editor ever sees it."],
+["a",2,"r","Pat, thirty or forty people? I'd need a lie down. Past a handful, you're running an election."],["r",2,"a","Joe, three people is too few, and they're your family."],["r",2,"s","Brandon, fine, you got me. Finish it first.",1],
+["s",3,"a","Yeah, Joe, you've moved me. I said finish before you show anyone, and that's too strict.",1],["a",3,"h","Alex, you've clearly not met my family."]];
+const T0=5.6,D=3.9,TE=T0+B.length*D;window.DUR=TE+5;
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),ea=x=>1-Math.pow(1-cl(x),3);
+const L1="/roundtable alex hormozi, brandon sanderson, joe abercrombie, patrick rothfuss",L2="/discuss should I show people my work early, while it is still bad, or wait until it is good?";
+function seek(t){
+ $("term").style.opacity=1-cl((t-T0+.4)/.4);$("talk").style.opacity=cl((t-T0+.2)/.4)*(1-cl((t-TE)/.4));$("end").style.opacity=cl((t-TE-.3)/.5);
+ const n=Math.floor(cl((t-.3)/1.5)*L1.length),m=Math.floor(cl((t-2.4)/2)*L2.length);
+ $("tt").innerHTML="<b>&gt;</b> "+L1.slice(0,n)+(n==L1.length&&t>2?'\n<span style="color:#7fd1a0">4 coaches at the table</span>\n<b>&gt;</b> '+L2.slice(0,m):"")+(Math.floor(t*2)%2?"":"<span style='color:#e8823c'>▌</span>");
+ const i=Math.max(0,Math.min(B.length-1,Math.floor((t-T0)/D))),b=B[i],u=t-T0-i*D,c=C[b[0]],p=ea(u/.45);
+ let s='<ellipse cx="320" cy="360" rx="200" ry="210" fill="none" stroke="#2e415a" stroke-width="2" stroke-dasharray="5 8"/>';
+ if(b[2]){const d=C[b[2]];const v=b[4]?[d,c]:[c,d];const e=ea(u/.8);s+=`<line x1="${v[0][4]}" y1="${v[0][5]}" x2="${v[0][4]+(v[1][4]-v[0][4])*e}" y2="${v[0][5]+(v[1][5]-v[0][5])*e}" stroke="${b[4]?"#e8823c":c[3]}" stroke-width="4" stroke-linecap="round" ${b[4]?"":'stroke-dasharray="2 10"'}/>`}
+ s+=`<circle cx="320" cy="360" r="52" fill="#121a2c" stroke="#e8823c" stroke-width="2.5"/><text x="320" y="350" fill="#e8823c" font-size="14" font-weight="700" text-anchor="middle" letter-spacing="1">ROUND</text><text x="320" y="382" fill="#f2f6fb" font-size="28" font-weight="700" text-anchor="middle">${b[1]}</text>`;
+ for(const k in C){const o=C[k],on=k==b[0],tg=k==b[2],out=b[1]==3&&"hr".includes(k)&&!tg;const r=on?44+4*p:40;s+=`<g opacity="${out?.35:on||tg?1:.75}">${on?`<circle cx="${o[4]}" cy="${o[5]}" r="${r+10+3*Math.sin(t*4)}" fill="${o[3]}" opacity=".18"/>`:""}<circle cx="${o[4]}" cy="${o[5]}" r="${r}" fill="${on?o[3]:"#141d31"}" stroke="${o[3]}" stroke-width="3"/><text x="${o[4]}" y="${o[5]+9}" text-anchor="middle" font-size="25" font-weight="700" fill="${on?"#0b1020":o[3]}">${o[1]}</text><text x="${o[4]}" y="${o[5]+72}" text-anchor="middle" font-size="18" font-weight="600" fill="#f2f6fb" stroke="#0a0e1a" stroke-width="7" paint-order="stroke">${o[0]}</text></g>`}
+ $("tb").innerHTML=s;$("nm").textContent=c[0];$("nm").style.color=c[3];$("to").textContent=b[2]?"to "+C[b[2]][0]:"opening answer";$("q").textContent="“"+b[3]+"”";
+ for(const e of["nm","to","q"]){$(e).style.opacity=p*(1-cl((u-D+.2)/.2));$(e).style.transform=`translateY(${14*(1-p)}px)`}
+ $("mv").style.visibility=b[4]?"visible":"hidden";$("mv").style.opacity=cl((u-.9)/.3)*(1-cl((u-D+.2)/.2));
+}
+seek(+(new URLSearchParams(location.search).get("t")||0));
+</script>
