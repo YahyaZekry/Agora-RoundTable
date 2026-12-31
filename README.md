@@ -152,13 +152,11 @@ People with lots of talks and interviews online sound the most like themselves.
 
 ## Keep me awake
 
-Agora is free. If it helped you think something through, pick my next drink:
+Agora is free. If it helped you think something through, you can buy me a Monster:
 
 <div align="center">
 
-<a href="https://buymeacoffee.com/YahyaZekry"><img src="assets/readme/coffee.svg" alt="Buy me a coffee" width="250"></a>
 <a href="https://buymeacoffee.com/YahyaZekry"><img src="assets/readme/monster.svg" alt="Buy me a Monster" width="250"></a>
-<a href="https://buymeacoffee.com/YahyaZekry"><img src="assets/readme/mate.svg" alt="Buy me a yerba mate" width="250"></a>
 
 <br>
 
