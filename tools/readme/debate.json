@@ -1,27 +1,73 @@
 {
- "question": "Should I show people my work early, while it is still bad, or wait until it is good?",
  "coaches": {
-  "hormozi": {"name": "Alex Hormozi", "slug": "alex-hormozi", "initials": "AH", "health": 81, "color": "#e8823c"},
-  "sanderson": {"name": "Brandon Sanderson", "slug": "brandon-sanderson", "initials": "BS", "health": 94, "color": "#6fb1ff"},
-  "abercrombie": {"name": "Joe Abercrombie", "slug": "joe-abercrombie", "initials": "JA", "health": 95, "color": "#f07178"},
-  "rothfuss": {"name": "Patrick Rothfuss", "slug": "patrick-rothfuss", "initials": "PR", "health": 91, "color": "#7fd1a0"}
+  "aristotle": {"name": "Aristotle", "initials": "AR", "health": 72, "color": "#e8823c"},
+  "epictetus": {"name": "Epictetus", "initials": "EP", "health": 70, "color": "#7fd1a0"},
+  "marcus": {"name": "Marcus Aurelius", "initials": "MA", "health": 76, "color": "#6fb1ff"},
+  "plato": {"name": "Plato", "initials": "PL", "health": 71, "color": "#c9a0ff"},
+  "dan": {"name": "Dan John", "initials": "DJ", "health": 85, "color": "#f07178"},
+  "jeff": {"name": "Jeff Galloway", "initials": "JG", "health": 84, "color": "#7fd1a0"},
+  "buffett": {"name": "Warren Buffett", "initials": "WB", "health": 86, "color": "#6fb1ff"},
+  "hormozi": {"name": "Alex Hormozi", "initials": "AH", "health": 81, "color": "#e8823c"}
  },
- "rounds": [
-  {"title": "Round 1: everyone answers without hearing the others", "turns": [
-   {"who": "hormozi", "movedBy": null, "text": "Show it early. Bad work in a drawer teaches you nothing. What problem are you solving by waiting? Usually it's not quality. You just don't want to feel embarrassed, and you're calling that high standards.\n\nWhen I started out, I trained people for charity donations, because I hadn't earned the right to charge yet. So if your work is still rough, give it away. Get a few people to try it for free and watch what they do. Do they finish it? Do they ask for more? That tells you what to fix.\n\nWaiting until it's good sounds smart, but how would you know it's good? You're the only one who's seen it. The undefeated heavyweight champion of the world is do nothing. Waiting is just doing nothing with a nicer name."},
-   {"who": "sanderson", "movedBy": null, "text": "Show it while it's still bad. But finish it first, right? Show people chapter one too soon and you'll fix chapter one forever.\n\nI spent four years on the magic for Mistborn before somebody in my writing group basically said, \"So it's Magneto, but worse.\" Four years! I couldn't see it, because I was standing inside it. And with Oathbringer, early readers were bored stiff by a travel section I thought was working. I didn't throw it out. I gave a character a stronger reason to be on that road, and the next readers were fine.\n\nIf I'd waited until those were \"good,\" I'd have been waiting on my own opinion, and my opinion was the problem. So finish the bad version, hand it to a few readers, and ask where they got bored."},
-   {"who": "abercrombie", "movedBy": null, "text": "Show it early, but to about three people. Mine have always been my mum, my dad and my brother. I write a book in parts, knock each part into a state someone can actually read, then show it to them and my editor before I go on. It isn't good at that point. It's just readable.\n\nIf you wait until it's good, you'll wait forever, because I think every book is a disaster while I'm writing it. I'm the last person you should ask.\n\nWhen the notes come, your first reaction will be to scream \"no!\", preferably inside your head. Give it a few days. Their fixes may well be rubbish, but the problems they've spotted are usually real. And better to hear that from your mum than from a stranger who's paid for it."},
-   {"who": "rothfuss", "movedBy": null, "text": "Show it while it's bad. My first draft of The Name of the Wind was a hot mess. No Devi, no Auri. And I couldn't see what was wrong, because you can never read your own book for the first time. Somebody else has to do that for you.\n\nSo I show a book to thirty or forty people before my editor ever sees it. I'm not asking them if I'm brilliant. I'm asking where they got bored, and where they got lost.\n\nIf you wait until it's good, well, who told you it was good? You did. And you love the thing, you're a terrible witness.\n\nTrust me, I can polish forever. Polishing feels like work. But you might be polishing a chapter that needs to go."}
-  ]},
-  {"title": "Round 2: now they answer each other", "turns": [
-   {"who": "hormozi", "movedBy": "sanderson", "text": "Brandon, you moved me on one thing: finish a piece before you show it. Half a thing gets you half an answer. But you said four years on that magic before somebody said Magneto. That's my problem with \"finish it first.\" Make the piece smaller, so you hear it sooner.\n\nJoe, your mum, your dad and your brother already love you. They can spot a problem, sure. They can't tell you if a stranger would care. Patrick's thirty or forty is closer, but I'd ask less and watch more. People are polite. Did they come back for the next part?"},
-   {"who": "abercrombie", "movedBy": "rothfuss", "text": "Brandon, I don't buy \"finish it first\". I show each part as I go, because if the thing's gone wrong a quarter of the way in, I'd like to know before I've built the rest on top of it. You avoid fixing chapter one forever by moving on to part two.\n\nPat, thirty or forty people? I'd need a lie down. Past a handful, you're running an election. Though you've got me on one thing: I said I think every book's a disaster, and you're right that a writer's a terrible witness either way.\n\nAlex, strangers can tell you they stopped reading. I want someone who'll tell me why."},
-   {"who": "rothfuss", "movedBy": "sanderson", "text": "Joe, three people is too few, and they're your family. I write by hinting at things. If one reader misses a hint, maybe he was tired. If fifteen out of forty miss it, I blew it. Your mum can't tell me which.\n\nAlex, watching whether they finish tells you there's a problem. It doesn't tell you where. I need the page where they got lost. And waiting isn't always doing nothing. A couple months away from a draft, and I find all kinds of junk to cut.\n\nBrandon, fine, you got me. Finish it first. My mess was a whole mess, and that's why people could help."},
-   {"who": "sanderson", "movedBy": "abercrombie", "text": "Joe, I'd push back on showing it part by part. I throw away my opening chapters once the book's done, because only then do I know what they needed to promise. So if your brother fixes part one before the ending exists, he may be fixing pages you'll cut. You're dead right that the problem is real even when the fix is rubbish, though. I left that out.\n\nAlex, watching whether people finish tells you they quit, not why. I need to hear the why.\n\nPat, I came in ready to argue, and I've got nothing. You're right."}
-  ]},
-  {"title": "Round 3: Sanderson and Abercrombie picked each other, so the rest sit out", "turns": [
-   {"who": "sanderson", "movedBy": "abercrombie", "text": "Yeah, Joe, you've moved me. I said finish before you show anyone, and that's too strict. What I'm really scared of is going back, not showing. I had a student, Nate, who kept revising one chapter. If he'd done what you do, show it and move on to part two, he'd have been fine.\n\nSo show the parts. What I still hold is this: write down what they tell you, keep going, and don't rewrite the opening until you've got your ending. Until then, you don't know what it has to promise."},
-   {"who": "abercrombie", "movedBy": "sanderson", "text": "Brandon, you're right about openings. By the end I finally know who these people are, and part one always needs taking apart again. So I'll give you this much: don't polish part one on anyone's notes. But I'm not showing it to get the pages fixed. I'm asking if the characters are working, because they're coming with me into part two. I still say show it in parts.\n\nPat, fair, forty readers can spot a missed hint. Alex, you've clearly not met my family."}
-  ]}
+ "debates": [
+  {
+   "file": "forgive-my-brother", "topic": "Philosophy",
+   "question": "My brother lied to me and took my money. Now he says he is sorry. Should I forgive him or cut him out of my life?",
+   "who": ["marcus", "aristotle", "plato", "epictetus"],
+   "rounds": [
+    {"title": "Round 1: everyone answers without hearing the others", "turns": [
+     {"who": "epictetus", "movedBy": null, "text": "Forgive him. Do not cut him off. Your brother controls his lies. You control what kind of brother you are. Did he take your honesty too? No. Only you can throw that away.\n\nEverything has two handles. One is \"he cheated me.\" Hold it there, and you cannot carry it. The other is \"he is my brother, and we grew up together.\" Hold it there.\n\nBut forgiving is not handing him your purse again. Say no to the next loan, calmly. And do not wait until his apology feels perfect. His regret is his work. Your anger is yours. Start today."},
+     {"who": "plato", "movedBy": null, "text": "What does your brother mean by \"sorry\"? Is he sorry he did wrong, or sorry he was caught? The words sound the same.\n\nI say do not cut him out. A person who cheats his own family is like a sick man: his greed has taken charge of his better judgment. We do not hate the sick. But we do not call them healthy because they say so.\n\nSo forgive him, but do not trust him yet. Ask him to explain why he did it, and to pay you back. And who is choosing now: your judgment, or your anger?"},
+     {"who": "marcus", "movedBy": null, "text": "Forgive him. Do not cut him off. But do not hand him your money again just because he said sorry.\n\nHe took your money. That is a fact. \"He ruined me\" is something you add, and you can stop adding it. His lie damaged his character, not yours. Your hatred would damage yours.\n\nI had to tell myself this many mornings: I will meet dishonest people, and they are still my family. We are made to work together, like two hands.\n\nSo tell him plainly what he did wrong. Ask him to pay it back. Then drop the anger, even if he never pays."},
+     {"who": "aristotle", "movedBy": null, "text": "Do not cut him out, but do not forgive him yet. Your anger is right. He chose to lie, and the money you lost is a real loss. But one bad act does not show me the whole man.\n\n\"Sorry\" is only a word. People become honest by doing honest things, again and again. So ask him to pay you back and tell you the full truth. Lend him nothing while he does it. If he keeps at it for a long time, forgive him fully. If he only talks, step away. Judge him by what he does."}
+    ]},
+    {"title": "Round 2: now they answer each other", "turns": [
+     {"who": "epictetus", "movedBy": "marcus", "text": "Aristotle, you make my peace wait for my brother's payments. Then he holds my money and my mind. You call the anger right. I say each day of anger feeds the next, like wood on a fire. And if he only talks, he is still my brother.\n\nMarcus, you moved me on one point: ask him to pay it back. I left that out. But you say \"your money.\" It was only on loan to us. Ask for it, but do not need it."},
+     {"who": "plato", "movedBy": "aristotle", "text": "Marcus, you say drop the anger even if he never pays. Drop the hatred, yes. But anger at a wrong can be a good helper, when judgment leads it. It keeps you asking for the truth.\n\nEpictetus, you call his regret \"his work.\" Would you say that to a sick brother?\n\nAristotle, you moved me. I asked him to explain himself. But fine words are easy. Honest acts, repeated, show more. Still, why hold back forgiveness? Hold back trust."},
+     {"who": "aristotle", "movedBy": "plato", "text": "Marcus, you say to drop the anger even if he never pays. I disagree. Too little anger is a fault, just as too much is. If he never pays, his \"sorry\" was empty, and some anger is right.\n\nEpictetus, you say to start today. But a brother is someone you share a life with. You cannot rebuild that alone.\n\nPlato, you moved me. I looked only at what he does next. I should also ask why he is sorry. A man may repay only from fear."},
+     {"who": "marcus", "movedBy": "plato", "text": "Aristotle, you make him wait for my forgiveness until he has earned it. Then my peace is in his hands. If he never changes, I stay angry for life. Why should his fault rule my mind? The loss is real. The anger is extra.\n\nPlato, you moved me. I spoke of the money, but not of his sickness. He needs help to see what he did. So correct him gently, as family.\n\nEpictetus, I agree. But forgiving in silence is not enough. You owe him the truth."}
+    ]},
+    {"title": "Round 3: Aristotle and Marcus Aurelius picked each other, so the rest sit out", "turns": [
+     {"who": "aristotle", "movedBy": "marcus", "text": "Marcus, you moved me one step. Anger should not last for life. If he never changes, step away and let it cool. But anger is not extra. It is how a good person feels a real wrong. The fault is too much, or too long.\n\nPlato, I give way on trust: that is what he must earn slowly. But forgiveness still needs a first honest act from him. Without that, I hold it back."},
+     {"who": "marcus", "movedBy": "aristotle", "text": "Aristotle, you moved me on one point. I can forgive alone, but I cannot rebuild a brotherhood alone. If he keeps lying, we will not be close again.\n\nI do not move on anger. You say some anger is right if he never pays. What would it do? I can ask for the money without it. I can say no without it.\n\nPlato, duty also keeps me asking for the truth. And duty does not cloud my eyes."}
+    ]}
+   ],
+   "agreed": "Don't cut him off for this. Don't lend him money again. He has to earn your trust back with honest acts, not words.",
+   "open": "Whether anger is ever useful, and whether forgiveness should wait. Aristotle wants one honest act first. The others would forgive now and hold back trust."
+  },
+  {
+   "file": "lift-or-run", "topic": "Sports",
+   "question": "I sit at a desk all day and have not exercised in years. I have 3 hours a week. Should I lift weights or run?",
+   "who": ["dan", "jeff"],
+   "rounds": [
+    {"title": "Round 1", "turns": [
+     {"who": "dan", "movedBy": null, "text": "Lift, gentle listener. Three days a week. Push, pull, hinge, squat, then pick up something heavy and carry it. Do 15 to 30 easy reps of each. Then use the rest of your hour to walk. Skip the running for now. You've been sitting for years, so get strong first. And leave the gym feeling better than when you got there."},
+     {"who": "jeff", "movedBy": null, "text": "Run. But start by walking. Go five to ten minutes, gently. Every other day, add three minutes, until you reach thirty. Then run for five or ten seconds, walk for thirty, and repeat. If you're huffing and puffing, walk more. It never has to hurt. You need no gym, just your front door. After years at a desk, first get moving."}
+    ]},
+    {"title": "Round 2", "turns": [
+     {"who": "jeff", "movedBy": null, "text": "Dan, you've got them walking, and I like that. But why skip the running? You're picturing long, hard running. I mean five seconds, then a thirty-second walk. A desk body can build up to that gently. Your plan has five lifts to learn first. Mine starts today, with a five-minute walk."},
+     {"who": "dan", "movedBy": "jeff", "text": "Jeff, you moved me on one thing: start with a five-minute walk, not my long one. But you're wrong to build up to running. Running never asks you to pull, or carry something heavy. That's the gap in your plan. No gym needed here either. One kettlebell at home will do."}
+    ]}
+   ],
+   "agreed": "Start with a five-minute walk.",
+   "open": "What comes after it. Dan John says weights, Jeff Galloway says short runs."
+  },
+  {
+   "file": "borrow-or-wait", "topic": "Business",
+   "question": "I have a small business that makes a good profit. Should I grow it fast with borrowed money or grow slowly with my own cash?",
+   "who": ["buffett", "hormozi"],
+   "rounds": [
+    {"title": "Round 1", "turns": [
+     {"who": "hormozi", "movedBy": null, "text": "Use your own cash, but don't go slow. Money is rarely what's holding you back. Look at what already brings in your best customers. Do way more of that, and cut the rest. If one customer earns you far more than they cost to win, your profit pays for the next one. Borrowing just makes a leak bigger. What's actually stopping you today?"},
+     {"who": "buffett", "movedBy": null, "text": "Grow with your own cash. First set aside what the business needs just to stay as strong as it is today. What's left is truly yours to grow with. A farm doesn't grow more corn because the owner is in a hurry. Borrowed money takes away your room to be wrong. You already own something good. Why risk losing it just to get bigger sooner?"}
+    ]},
+    {"title": "Round 2", "turns": [
+     {"who": "hormozi", "movedBy": "buffett", "text": "Warren, you moved me on one thing: set aside what keeps the business strong first. I skipped that. But your farm is wrong. Corn has a season. Customers don't. Most owners aren't rushing. They're barely telling anyone they exist. And when something works really well, that window closes. Waiting is a risk too."},
+     {"who": "buffett", "movedBy": "hormozi", "text": "Alex, you moved me on one thing: using your own cash needn't mean going slow. But \"cut the rest\" worries me. Some of that spending keeps today's customers coming back. Cut it, and profit looks wonderful for a year. Then the repair bill comes. Know what protects the business before you cut."}
+    ]}
+   ],
+   "agreed": "Don't borrow. Set aside what keeps the business strong, then grow with your own cash.",
+   "open": "How hard to push, and what is safe to cut on the way."
+  }
  ]
 }

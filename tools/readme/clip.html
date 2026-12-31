@@ -1,0 +1,41 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{width:720px;height:720px;overflow:hidden;background:linear-gradient(135deg,#0b1020,#0a0e1a 55%,#0d1424);font-family:Geist,Inter,"DejaVu Sans",sans-serif;color:#f2f6fb}
+#top{position:absolute;left:40px;right:40px;top:30px}#tag{display:inline-block;padding:6px 16px;border-radius:99px;font-size:19px;font-weight:700;color:#0b1020}#qs{font-size:29px;font-weight:700;margin-top:14px;line-height:1.25;letter-spacing:-.4px}
+#sc{position:absolute;left:0;top:165px}#body{position:absolute;left:40px;right:40px;top:408px}#nm{font-size:24px;font-weight:700;margin-bottom:10px}#q{font-size:33px;font-weight:600;line-height:1.28;letter-spacing:-.4px}
+#mv{display:inline-block;margin-top:16px;padding:7px 16px;border-radius:99px;background:#e8823c;color:#0b1020;font-size:19px;font-weight:700}
+#foot{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:15px;color:#6f86a5}
+</style><div id="top"><span id="tag"></span><div id="qs"></div></div><svg id="sc" width="720" height="225"></svg><div id="body"><div id="nm"></div><div id="q"></div><div id="mv">Changed his mind on one thing</div></div><div id="foot">AI versions built from public material, not the real people</div>
+<script>
+const K={sports:{tag:"Sports",c:"#7fd1a0",q:"I sit all day. Should I lift weights or run?",
+ p:{d:["Dan John","DJ","#f07178",110],j:["Jeff Galloway","JG","#7fd1a0",610]},
+ b:[["d","Lift, gentle listener. Three days a week."],["j","Run. But start by walking."],["j","Your plan has five lifts to learn first. Mine starts today, with a five-minute walk."],["d","Jeff, you moved me on one thing: start with a five-minute walk, not my long one.",1],["d","Running never asks you to pull, or carry something heavy."]],
+ end:["They agree","Start with a five-minute walk.","Weights or running after that? Still arguing."]},
+business:{tag:"Business",c:"#6fb1ff",q:"My small business makes a profit. Do I borrow to grow fast, or use my own cash?",
+ p:{w:["Warren Buffett","WB","#6fb1ff",110],a:["Alex Hormozi","AH","#e8823c",610]},
+ b:[["a","Use your own cash, but don't go slow."],["w","A farm doesn't grow more corn because the owner is in a hurry."],["a","But your farm is wrong. Corn has a season. Customers don't."],["w","Alex, you moved me on one thing: using your own cash needn't mean going slow.",1],["w","Know what protects the business before you cut."]],
+ end:["They agree","Don't borrow. Grow with your own cash.","How hard to push? Still arguing."]}};
+const d=K[new URLSearchParams(location.search).get("d")||"sports"],sport=d.tag=="Sports",D=3.7;window.DUR=d.b.length*D+4;
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),ea=x=>1-Math.pow(1-cl(x),3);
+$("tag").textContent=d.tag;$("tag").style.background=d.c;$("qs").textContent=d.q;
+const ln=(x1,y1,x2,y2,c,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+function lifter(t){const u=(1-Math.cos(t*2.6))/2,c="#f07178",y=112-62*u,k=16*(1-u);let s=`<g transform="translate(360 0)">`;
+ s+=ln(0,82+k,0,136+k,c,9)+`<circle cx="0" cy="${60+k}" r="15" fill="${c}"/>`;
+ s+=ln(0,136+k,-19-k*.5,164,c,9)+ln(-19-k*.5,164,-17,196,c,9)+ln(0,136+k,19+k*.5,164,c,9)+ln(19+k*.5,164,17,196,c,9);
+ s+=ln(0,92+k,-33,(92+k+y)/2+7,c,8)+ln(-33,(92+k+y)/2+7,-35,y,c,8)+ln(0,92+k,33,(92+k+y)/2+7,c,8)+ln(33,(92+k+y)/2+7,35,y,c,8);
+ s+=ln(-104,y,104,y,"#d9dee3",6);for(const x of[-96,-80,80,96])s+=`<rect x="${x-6}" y="${y-(Math.abs(x)>90?23:32)}" width="12" height="${Math.abs(x)>90?46:64}" rx="4" fill="#f2f6fb"/>`;return s+"</g>"}
+function runner(t){const c="#7fd1a0",w=t*7,b=Math.abs(Math.sin(w))*7;let s=`<g transform="translate(360 ${-b})">`+`<circle cx="12" cy="52" r="15" fill="${c}"/>`+ln(8,74,-4,126,c,10);
+ for(const o of[0,Math.PI]){const a=Math.sin(w+o)*.85,kn=.35+.75*Math.max(0,Math.cos(w+o)),x=-4+36*Math.sin(a),y=126+36*Math.cos(a);s+=ln(-4,126,x,y,c,9)+ln(x,y,x+36*Math.sin(a-kn),y+36*Math.cos(a-kn),c,9);
+ const r=-Math.sin(w+o)*.8,ex=8+27*Math.sin(r),ey=80+27*Math.cos(r);s+=ln(8,80,ex,ey,c,8)+ln(ex,ey,ex+25*Math.sin(r+1.5),ey+25*Math.cos(r+1.5),c,8)}
+ s+="</g>";for(let i=0;i<9;i++){const x=470-((t*150+i*34)%300);if(x>210)s+=ln(x,204,x-14,204,"#3c5573",4)}return s}
+function bars(t){let s="";const v=[.3,.42,.58,.76,1];for(let i=0;i<5;i++){const h=135*v[i]*ea((t-i*.13)/.7)*(1+.03*Math.sin(t*4+i));s+=`<rect x="${270+i*38}" y="${196-h}" width="27" height="${h}" rx="5" fill="#e8823c" opacity="${.55+.1*i}"/>`}const e=ea((t-.4)/1);return s+ln(272,140,272+170*e,140-110*e,"#f2f6fb",5)}
+function coins(t){let s="";const n=[2,3,4,5];for(let i=0;i<4;i++)for(let j=0;j<n[i];j++){const k=i*2+j,p=ea((t-k*.17)/.45);if(p>0)s+=`<g opacity="${p}"><ellipse cx="${282+i*52}" cy="${192-j*17-34*(1-p)}" rx="22" ry="9" fill="#6fb1ff" stroke="#0b1020" stroke-width="3"/></g>`}return s+ln(250,205,470,205,"#3c5573",4)}
+function seek(t){const T=d.b.length*D,fin=t>=T,i=Math.min(d.b.length-1,Math.floor(t/D)),b=d.b[i],u=fin?t-T:t-i*D,p=ea(u/.4);let s="";
+ const who=fin?null:b[0];s+=sport?(who=="j"||fin?runner(t):lifter(t)):(who=="a"||fin?bars(fin?u:t-first(i)*D):coins(t-first(i)*D));
+ for(const k in d.p){const o=d.p[k],on=fin||k==who;s+=`<g opacity="${on?1:.55}">${on?`<circle cx="${o[3]}" cy="100" r="${59+2*Math.sin(t*4)}" fill="${o[2]}" opacity=".18"/>`:""}<circle cx="${o[3]}" cy="100" r="47" fill="${on?o[2]:"#141d31"}" stroke="${o[2]}" stroke-width="3"/><text x="${o[3]}" y="110" text-anchor="middle" font-size="29" font-weight="700" fill="${on?"#0b1020":o[2]}">${o[1]}</text><text x="${o[3]}" y="182" text-anchor="middle" font-size="20" font-weight="600" fill="#f2f6fb">${o[0]}</text></g>`}
+ $("sc").innerHTML=s;const out=1-cl((u-(fin?9:D)+.2)/.2);
+ if(fin){$("nm").textContent=d.end[0];$("nm").style.color=d.c;$("q").innerHTML=d.end[1]+`<div style="font-size:24px;color:#9db4d0;margin-top:16px;font-weight:500">${d.end[2]}</div>`}else{$("nm").textContent=d.p[who][0];$("nm").style.color=d.p[who][2];$("q").textContent="“"+b[1]+"”"}
+ for(const e of["nm","q"]){$(e).style.opacity=p*out;$(e).style.transform=`translateY(${12*(1-p)}px)`}
+ $("mv").style.visibility=!fin&&b[2]?"visible":"hidden";$("mv").style.opacity=cl((u-.8)/.3)*out}
+function first(i){while(i>0&&d.b[i-1][0]==d.b[i][0])i--;return i}
+seek(0);
+</script>

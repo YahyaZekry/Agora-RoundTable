@@ -14,29 +14,30 @@ Talk to one, or seat a few at a table and watch them change each other's minds.
 ![OpenCode](https://img.shields.io/badge/OpenCode-plugin-141d31?style=flat-square)
 ![Codex](https://img.shields.io/badge/Codex-plugin-141d31?style=flat-square)
 
-[Watch a debate](#watch-a-debate) · [Install](#install) · [What you can do](#what-you-can-do) · [How it works](#how-it-works) · [Guide](docs/guide.md)
+[Watch a debate](#watch-a-debate) · [Use it for anything](#use-it-for-anything) · [Install](#install) · [What you can do](#what-you-can-do) · [How it works](#how-it-works) · [Guide](docs/guide.md)
 
 </div>
 
 ## Watch a debate
 
-*"Should I show people my work early, while it is still bad, or wait until it is good?"*
+**My brother lied to me and took my money. Now he says he is sorry. Should I forgive him or cut him out of my life?**
 
-<a href="assets/readme/debate.mp4"><img src="assets/readme/debate.gif" alt="Animated replay of the debate. Hormozi, Sanderson, Abercrombie and Rothfuss give opening answers, challenge each other by name, and two of them change their minds." width="100%"></a>
+<a href="assets/readme/philosophy.mp4"><img src="assets/readme/philosophy.gif" alt="Animated debate. Epictetus, Plato and Marcus Aurelius say forgive him, Aristotle says not yet. Aristotle and Marcus Aurelius then argue about whether anger is ever useful, and each gives way on one point." width="100%"></a>
 
-<div align="center"><sub>Every quote is word for word from a real run. Click it for the full-size video, or <a href="docs/debates/show-your-work-early.md">read the whole debate</a>.</sub></div>
+<div align="center"><sub>Every quote is word for word from a real run. Click for the full-size video, or <a href="docs/debates/forgive-my-brother.md">read the whole debate</a>.</sub></div>
 
-<br>
+## Use it for anything
 
-All four said "show it early". Then they started on each other:
+Philosophy is only one table. Seat coaches, investors, writers or scientists, and ask them what's on your mind.
 
-> **Joe Abercrombie:** Pat, thirty or forty people? I'd need a lie down. Past a handful, you're running an election.
->
-> **Patrick Rothfuss:** Joe, three people is too few, and they're your family.
->
-> **Brandon Sanderson:** Yeah, Joe, you've moved me. I said finish before you show anyone, and that's too strict.
+<table>
+<tr>
+<td width="50%" align="center"><a href="docs/debates/lift-or-run.md"><img src="assets/readme/sports.gif" alt="Animated sports debate. Dan John says lift weights, Jeff Galloway says run. They agree to start with a five-minute walk." width="100%"></a></td>
+<td width="50%" align="center"><a href="docs/debates/borrow-or-wait.md"><img src="assets/readme/business.gif" alt="Animated business debate. Warren Buffett and Alex Hormozi agree not to borrow, and argue about how fast to grow." width="100%"></a></td>
+</tr>
+</table>
 
-**Where they landed:** show it early, in parts. Keep going, and don't rewrite the opening until you have the ending. They never agreed on how many people should read it, and Agora tells you that too.
+<div align="center"><sub>Click either one to read the full conversation.</sub></div>
 
 ## Install
 
@@ -74,7 +75,7 @@ Call the skills by name, or just describe what you want.
 Then build your first coach:
 
 ```
-/coach brandon sanderson
+/coach marcus aurelius
 ```
 
 The first build does the research, so it takes a few minutes. After that the coach loads from disk. All three tools share one folder, `~/.agora`, so a coach you build in one works in the others.
@@ -85,10 +86,10 @@ The first build does the research, so it takes a few minutes. After that the coa
 
 | You want to | Type |
 | --- | --- |
-| Talk to one person | `/coach alex hormozi` |
-| Seat a few people you've built | `/roundtable alex hormozi, brandon sanderson` |
+| Talk to one person | `/coach marcus aurelius` |
+| Seat a few people you've built | `/roundtable marcus aurelius, aristotle, plato` |
 | Make them debate | `/discuss should I quit my job?` |
-| Ask just one of them | `@sanderson what would you do?` |
+| Ask just one of them | `@plato what would you do?` |
 | Give a coach your own notes or PDFs | drop them in its `inbox/`, then `/coach-update <name>` |
 | Check how well sourced a coach is | `/coach-health <name>` |
 
@@ -126,7 +127,7 @@ the coach/roundtable task naturally.
 
 **They own up to gaps.** After a debate, each coach is asked where it was guessing. Those gaps go on a list, and `/coach-update` works through it.
 
-**You can check them.** `/coach-health` scores every coach from 0 to 100 on how well its material is sourced. A script does the scoring, with no AI involved. The four in the debate above scored 81 to 95.
+**You can check them.** `/coach-health` scores every coach from 0 to 100 on how well its material is sourced. A script does the scoring, with no AI involved. Everyone in the debates above scored 70 or more.
 
 Want the diagrams, the scoring and the build steps? They're in the [guide](docs/guide.md).
 

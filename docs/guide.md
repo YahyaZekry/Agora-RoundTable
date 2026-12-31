@@ -189,7 +189,7 @@ scripts/
   fetch_youtube.py  channel/search/URLs → clean transcripts
 examples/           real personas built by this pipeline
 docs/debates/       full debates, unedited
-tools/readme/       source of the README video (render.mjs)
+tools/readme/       source of the README animations (render.mjs)
 ```
 
 All three runtimes read and write the same persona folders, so a coach built in one is
