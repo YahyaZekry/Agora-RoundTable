@@ -119,17 +119,34 @@ the coach/roundtable task naturally.
 
 ## How it works
 
-**They don't share a brain.** Each coach is its own agent, reading only its own files. In round one, nobody knows what the others will say.
+<img src="assets/readme/pipeline.svg" alt="The pipeline in two rows. Building a coach: find, listen, read, check, write, talk. Running a debate: ask, answer alone, argue, stop, admit gaps." width="100%">
 
-**They remember what they said.** The same agents stay alive for the whole debate, so a coach can defend its first answer or take it back.
+### Building a coach
 
-**The debate ends when it's done.** It keeps going while someone is still changing their mind or adding something new, up to five rounds. If they still disagree at the end, you get the disagreement, clearly laid out.
+You type `/coach marcus aurelius`. The first time, Agora does this:
 
-**They own up to gaps.** After a debate, each coach is asked where it was guessing. Those gaps go on a list, and `/coach-update` works through it.
+1. **Find.** It works out who you mean, even if you misspell the name, and lists the topics they're known for.
+2. **Listen.** If they have talks or interviews on YouTube, it pulls the transcripts. This step needs yt-dlp.
+3. **Read.** It researches their books, letters and articles, and saves what it finds in one file per topic.
+4. **Check.** It goes back to the sources to catch wrong quotes, missing ideas and claims with nothing behind them.
+5. **Write.** It puts their voice, beliefs and best-known ideas into one persona file, with a map to the research.
+6. **Talk.** Before each answer, the coach looks up the research that fits your question. If nothing fits, it should tell you.
 
-**You can check them.** `/coach-health` scores every coach from 0 to 100 on how well its material is sourced. A script does the scoring, with no AI involved. Everyone in the debates above scored 70 or more.
+It's all plain text files on your computer, in `~/.agora`. You can open them, fix them, or add your own.
 
-Want the diagrams, the scoring and the build steps? They're in the [guide](docs/guide.md).
+### Running a debate
+
+1. **Ask.** You seat the coaches and give them a question with `/discuss`.
+2. **Answer alone.** Each coach is a separate agent that reads only its own files. Nobody hears the others yet.
+3. **Argue.** Now they answer each other by name. The same agents stay in the room, so they remember what they said and can take it back.
+4. **Stop.** It ends when nobody is changing their mind or adding anything new, or after five rounds. If they still disagree, you get both sides clearly.
+5. **Admit gaps.** Each coach says where it was guessing. `/coach-update` works through that list later.
+
+### Checking a coach
+
+`/coach-health` scores a coach from 0 to 100 on how well its material is sourced. A script does the scoring, with no AI involved. Everyone in the debates above scored 70 or more.
+
+More detail, including PDFs and your own notes, is in the [guide](docs/guide.md).
 
 ## Good to know
 
