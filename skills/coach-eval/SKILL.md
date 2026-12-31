@@ -111,7 +111,9 @@ Then run the grounding check:
 python3 "$PLUGIN_ROOT/scripts/check_grounding.py" "DATA_DIR/<slug>" --answers "DATA_DIR/<slug>/evals/answers.json"
 ```
 
-It flags numbers, quotes and names in the answers that appear in no source file (invented), and
+It flags numbers, quotes and names in the answers that appear in no source file (invented; a
+quoted rhetorical question or someone else's imagined words is skipped unless the coach calls it
+his own), and
 numbers that exist only in transcripts and never reached `research/` (an **unmined** gap: the
 coach never reads transcripts). Report both counts next to the score, and record each unmined
 figure as an `unmined` gap.
@@ -130,6 +132,10 @@ For each answer under 50%, find why and append to `research/_gaps.md` (same shap
 /coach-gaps; `Status: open`):
 
 - The point is in a transcript but not in `research/` → **unmined** (free to fix).
+- The point is only in `holdout/` (the exam) → **unresearched**, never unmined. Write the gap as
+  the idea to find ("his view that humanity is less cruel now than before"), name no holdout
+  file, and add: *find this in his other interviews or writing; do not read `holdout/`*. Mining
+  the exam would make the next held-out score meaningless.
 - The point is in `research/` but the coach didn't use it → a **routing** problem: fix the
   `answers:`/`read_with:` lines in the research file's frontmatter, the persona's Deep-Dive
   Sources index, or `_system-map.md`. Re-run the eval to confirm.

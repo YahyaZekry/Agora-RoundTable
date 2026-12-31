@@ -81,6 +81,9 @@ For each gap the agent reports, decide **who can fix it**:
 | **Unresearched** | public and researchable, just never covered | needs a web search. `/coach-update <name>` will offer to do it as an additive pass — do not send the user to `/coach-recreate`, which rebuilds the whole cache to fill one hole |
 | **User-only** | needs a specific book, paywalled piece, or private document, **or a decision only the user can make** | name the exact item in `_gaps.md` and tell the user. They drop the file in `inbox/` and run `/coach-update <name>`. **Do not write a note into `inbox/` yourself** — see below |
 
+Never read `holdout/`: it is the `/coach-eval` exam. Material that exists only there counts
+as **unresearched** (find it in his other sources), not unmined.
+
 Check both places before classifying anything as unresearched: `transcripts/` **and**
 the `research/` files themselves. An unmined gap is free to fix and should never be sent
 out to the web. A coach with an empty `transcripts/` folder can still have plenty of

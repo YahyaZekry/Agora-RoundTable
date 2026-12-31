@@ -267,7 +267,10 @@ hands each coach the files it lists, so it tests the same path a live chat uses.
 names in an answer that appear in none of the person's sources, so an invented statistic doesn't pass
 unnoticed. It also says which figures exist only in transcripts and were never mined into `research/` (coaches
 don't read transcripts, so that is an unmined gap for `/coach-update`). A figure is matched together with its unit, so "300 miles" is not cleared by an unrelated
-"300 years", and figures the user gave in the question are not counted as the coach's claims.
+"300 years", and figures the user gave in the question are not counted as the coach's claims. A quoted
+rhetorical question ("ask yourself not "what else do I need to know?"") or words put in someone else's mouth
+("people say "it's only for a few years"") is not checked, unless the coach presents it as his own words
+("as I wrote, ...").
 
 These are plain markdown. Open and edit them yourself if something is wrong or missing.
 

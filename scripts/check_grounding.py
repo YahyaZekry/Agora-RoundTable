@@ -8,7 +8,10 @@ transcripts/, inbox/). evals/ is never read.
 Checked:
   figures  numbers of 10+, percentages, "30 million", years, and spelled forms such as "thirty
            million" or "fifty or sixty million". Digits and words are compared by value.
-  quotes   anything in double quotes of 5+ words (checked word for word, ignoring punctuation)
+  quotes   anything in double quotes of 5+ words (checked word for word, ignoring punctuation).
+           Not checked, unless the coach attributes it to himself ("as I wrote, ..."):
+           a rhetorical question ("ask yourself not "what else do I need to know?"") and words
+           put in someone else's mouth ("people say "it is only for a few years"").
   names    capitalised names and titles in mid-sentence (LOW confidence: shown, not counted)
 
 For each figure it says where it was found:
@@ -63,6 +66,17 @@ UNIT_SPACED_RE = re.compile(r"^\s*(?P<u>%|(?:percent|per cent|thousand|million|b
 UNIT_ATTACHED_RE = re.compile(r"^(?P<u>[kKmM]|bn)(?![A-Za-z])")
 QUOTE_RE = re.compile(r'(?<!\w)["\u201c\u00ab](?=[\w$\[(])(?P<q>[^"\u201c\u201d\u00ab\u00bb\n]{20,}?)(?<=\S)["\u201d\u00bb]')
 NEAR = 0.85
+# "as I have put it", "I once wrote", "in my book": the coach presents the quote as his own words
+SELF_ATTRIB_RE = re.compile(
+    r"(\bas I(?:'ve| have| once| used to)?\s+(?:put it|said|say|wrote|write|written|argued|called it)\b"
+    r"|\bI(?:'ve| have| once| used to| always)?\s+(?:said|wrote|written|argued|called it|used to say)\b"
+    r"|\bmy (?:words|phrase|book|essay|line)\b|\bin my (?:book|essay|writing|lecture)s?\b)[^.!?\n]{0,40}$", re.I)
+# "people say", "they tell you", "the strong man who says": someone else's words, not his claim.
+# A second quote after "or"/"and" ("they say "x" or "y"") keeps the same speaker.
+OTHER_VOICE_RE = re.compile(
+    r"\b(?:people|they|he|she|someone|everyone|everybody|colleagues?|man|woman|who|you)\s+"
+    r"(?:say|says|said|ask|asks|asked|tell|tells|told|think|thinks)\b(?:\s+\w+){0,3}[\s,:]*"
+    r"(?:[\"\u201c][^\"\u201d\n]*[\"\u201d]\s*(?:,|or|and)\s*)*$", re.I)
 
 
 def words_to_num(phrase):
@@ -191,8 +205,20 @@ def _match(key, unit, units_by_key):
     return "exact" if (unit is None or None in seen or unit in seen) else "mismatch"
 
 
+def quote_kind(text, start, quote):
+    """'claim' (check it), 'question' (rhetorical, not checked) or 'other-voice' (not checked)."""
+    before = text[max(0, start - 80):start]
+    if SELF_ATTRIB_RE.search(before):
+        return "claim"
+    if OTHER_VOICE_RE.search(before):
+        return "other-voice"
+    if quote.rstrip(" .*_").endswith("?"):
+        return "question"
+    return "claim"
+
+
 def check_answer(text, corpus, tri, skip_words, question=""):
-    res = {"figures": [], "quotes": [], "names": []}
+    res = {"figures": [], "quotes": [], "names": [], "quotes_skipped": 0}
     asked = {k for _, k, _, _ in figures(question)}  # figures the user themselves gave are not the coach's claims
     grouped = {}  # one entry per figure as written; "fifty or sixty million" holds two values
     for shown, key, kind, unit in figures(text):
@@ -212,6 +238,9 @@ def check_answer(text, corpus, tri, skip_words, question=""):
         q = m.group("q")
         if len(q.split()) < 5 or (qn and cq.norm(q) in qn):
             continue
+        if quote_kind(text, m.start(), q) != "claim":
+            res["quotes_skipped"] += 1
+            continue
         res["quotes"].append({"text": q if len(q) < 110 else q[:107] + "...", "status": quote_status(q, corpus, tri)})
     for name in candidate_names(text, skip_words):
         parts = [p.lower() for p in name.split()]
@@ -226,7 +255,7 @@ def check_answer(text, corpus, tri, skip_words, question=""):
 
 def summarize(results):
     s = {"answers": len(results), "with_ungrounded": 0, "figures_checked": 0, "figures_ungrounded": 0,
-         "figures_transcripts_only": 0, "figures_context_mismatch": 0, "quotes_checked": 0, "quotes_ungrounded": 0, "names_unsourced": 0}
+         "figures_transcripts_only": 0, "figures_context_mismatch": 0, "quotes_checked": 0, "quotes_ungrounded": 0, "quotes_skipped": 0, "names_unsourced": 0}
     for r in results.values():
         bad = False
         for f in r["figures"]:
@@ -244,6 +273,7 @@ def summarize(results):
                 s["quotes_ungrounded"] += 1
                 bad = True
         s["names_unsourced"] += len(r["names"])
+        s["quotes_skipped"] += r.get("quotes_skipped", 0)
         s["with_ungrounded"] += bad
     return s
 
@@ -270,6 +300,7 @@ def render(results, summary):
             f"{summary['quotes_ungrounded']} of {summary['quotes_checked']} quotes appear in no source; "
             f"{summary['figures_transcripts_only']} figure(s) exist only in transcripts, not in research/ (unmined); "
             f"{summary['figures_context_mismatch']} figure(s) match a source value but with a different unit; "
+            f"{summary['quotes_skipped']} quoted question(s) or other people's words not checked; "
             f"{summary['names_unsourced']} name(s) to eyeball.")
     return head + ("\n" + "\n".join(lines) if lines else "\nNothing to flag.")
 

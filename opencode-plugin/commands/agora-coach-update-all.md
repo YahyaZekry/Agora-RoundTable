@@ -3,7 +3,7 @@ description: Sync inbox/ and close known gaps for every built coach, or every co
 agent: agora-facilitator
 subtask: true
 ---
-Run the full coach-update flow — inbox sync, gap closing AND the keywords backfill — for every built coach, or if $ARGUMENTS is a single token matching a preset in roundtable-presets.json, only that preset's coaches.
+Run the full coach-update flow — inbox sync, gap closing AND the keywords backfill (never reading a coach's holdout/ folder) — for every built coach, or if $ARGUMENTS is a single token matching a preset in roundtable-presets.json, only that preset's coaches.
 
 Do not stop at the inbox: a coach with an empty inbox may still have open gaps that can be closed for free from transcripts/. For each coach, process inbox/ then read research/_gaps.md and close what can be closed without the web, tidying the file afterwards.
 

@@ -36,6 +36,7 @@ open gaps that Step 2.5 can close for free from `transcripts/`.
 - Update `inbox/_sync-status.md`
 - Read `research/_gaps.md`, close what can be closed, tidy the file
 - Run Step 2.6: add `keywords:` to every research file that has none
+- Never read a coach's `holdout/` folder (see `/coach-update`)
 
 **One exception for the bulk case:** Step 2.5(c) normally stops to ask before doing web
 research. Across many coaches that would mean many interruptions, so **do not ask

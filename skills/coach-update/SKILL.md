@@ -26,6 +26,11 @@ given, ask who to update.
 Confirm `DATA_DIR/<slug>/persona.md` exists. If it doesn't, tell the user the coach
 hasn't been built yet and to run `/coach <name>` first.
 
+**Never read `DATA_DIR/<slug>/holdout/`.** It holds the interview(s) `/coach-eval` uses as an
+exam: the coach is tested on material it has never seen. Mining it would make the eval score
+meaningless. This applies to every step below, including a gap that names a holdout file as
+its source.
+
 ## Step 2 — Process inbox/
 
 `DATA_DIR/<slug>/inbox/` is where the user drops their own files (notes, a dossier,
@@ -125,6 +130,10 @@ only ever have the second:**
 Check which case applies before deciding a gap cannot be closed. A coach with an empty
 `transcripts/` folder is not a coach with no unmined gaps.
 
+**A gap whose only source is in `holdout/` is not unmined.** Treat it as `unresearched` and
+close it under (c): find the same idea in his *other* interviews, talks or books (he likely
+said it more than once), fetch those, and mine them. Never open the holdout file to do it.
+
 Same rule as Step 2 either way — whoever reads the source writes the destination file; do
 not summarize a summary.
 
@@ -149,8 +158,10 @@ entry with no Status marker counts as open).
 - **If none remain**, report "all gaps filled" and continue to Step 2.6.
 - **If any remain**, stop and ask the user: *"N gaps are still open after the sync.
   Research them now?"* — and list them.
-  - **If yes**, run the same research the original build used (`/coach` Steps 4 and 4.5:
-    web research per gap, verified against sources), scoped to those gaps only. Write
+  - **If yes**, run the same research the original build used (`/coach` Steps 3, 4 and 4.5:
+    fetch more of his interviews where he has video, then web research per gap, verified
+    against sources), scoped to those gaps only. Skip any video already in `holdout/`
+    (match its id in the file name) so the exam stays unseen. Write
     results into the matching `research/<domain>.md`, creating a new domain file if
     genuinely needed. Then mark what you filled.
   - **If no**, leave them open and name them in the report.
